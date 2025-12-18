@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRASIK OFFICIAL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-body: #0f172a;       
+            --card-dark: #1e293b;     
+            --primary-blue: #3b82f6;  
+            --text-light: #f3f4f6;
+            --text-gray: #9ca3af;
+            --profit-green: #10b981;
+            --hero-yellow: #ffc107;   
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { line-height: 1.6; color: var(--text-light); background-color: var(--bg-body); scroll-behavior: smooth; }
+        a { text-decoration: none; }
+
+        /* HEADER */
+        header {
+            background-color: rgba(10, 17, 40, 0.95);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+        .logo-img { height: 50px; mix-blend-mode: screen; }
+        nav ul { display: flex; gap: 20px; list-style: none; }
+        nav ul li a { color: var(--text-light); font-weight: 500; transition: 0.3s; }
+        nav ul li a:hover { color: var(--hero-yellow); }
+        .menu-toggle { display: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+        /* HERO */
+        .hero-metacorp {
+            min-height: 100vh;
+            padding: 120px 5% 50px;
+            background: linear-gradient(rgba(10, 17, 40, 0.92), rgba(10, 17, 40, 0.85)), 
+                        url('https://images.unsplash.com/photo-1611974717482-58a0524d173e?auto=format&fit=crop&w=1200') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-container { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; max-width: 1200px; width: 100%; }
+        .hero-text h1 { font-size: 2.5rem; margin-bottom: 1.5rem; }
+        .text-highlight { color: var(--hero-yellow); }
+        .pain-points li { display: flex; align-items: center; margin-bottom: 12px; }
+        .pain-points li::before { content: '✔'; color: var(--hero-yellow); margin-right: 15px; font-weight: bold; }
+        .btn-yellow { background: var(--hero-yellow); color: #000; padding: 12px 35px; border-radius: 50px; font-weight: 700; display: inline-flex; align-items: center; gap: 10px; }
+
+        /* PRODUK SECTION - POSISI TENGAH */
+        .section-title { text-align: center; margin: 4rem 0 1rem; font-size: 2rem; }
+        .section-title span { border-bottom: 3px solid var(--primary-blue); padding-bottom: 5px; }
+        .section-subtitle { text-align: center; margin-bottom: 3rem; color: var(--text-gray); }
+
+        .container { width: 90%; max-width: 1200px; margin: auto; padding-bottom: 4rem; }
+
+        /* Perbaikan utama untuk menengahkan 2 kartu */
+        .cluster-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center; /* Menengahkan kartu secara horizontal */
+            align-items: stretch;
+        }
+
+        .cluster-card {
+            background: var(--card-dark);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            transition: 0.3s;
+            position: relative;
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px; /* Batas lebar kartu agar tetap elegan */
+        }
+        .cluster-card:hover { transform: translateY(-10px); border-color: var(--primary-blue); }
+        .badge { position: absolute; top: 15px; right: 15px; background: var(--hero-yellow); color: black; padding: 5px 10px; font-size: 0.8rem; font-weight: bold; border-radius: 4px; }
+        .card-img { height: 180px; width: 100%; background-size: cover; background-position: center; }
+        .card-content { padding: 1.5rem; }
+        .card-price { color: var(--profit-green); font-weight: bold; font-size: 1.2rem; margin-bottom: 1rem; display: block; }
+        .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text-gray); background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; }
+        .btn-detail { display: block; text-align: center; padding: 12px; border: 2px solid var(--primary-blue); color: var(--text-light); border-radius: 6px; font-weight: bold; transition: 0.3s; }
+        .btn-detail:hover { background-color: var(--primary-blue); color: white; }
+
+        /* FOOTER & FLOAT */
+        footer { background: #020617; text-align: center; padding: 3rem 2rem; border-top: 1px solid #1e293b; color: var(--text-gray); }
+        .wa-float { position: fixed; bottom: 30px; right: 30px; background: var(--hero-yellow); color: black; padding: 12px 25px; border-radius: 50px; font-weight: bold; z-index: 1001; }
+
+        /* RESPONSIVE */
+        @media (max-width: 968px) {
+            .hero-container { grid-template-columns: 1fr; text-align: center; }
+            .menu-toggle { display: block; }
+            nav ul { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; width: 100%; background: var(--bg-body); padding: 20px; border-bottom: 1px solid #333; }
+            nav ul.active { display: flex; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><img src="images/trasik.png" alt="Logo" class="logo-img"></div>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <nav>
+            <ul id="nav-list">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#products">Produk</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero-metacorp">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1>Kamu merasa banyak sekali masalah ketika <br>
+                <span class="text-highlight">menghadapi market?</span></h1>
+                <ul class="pain-points">
+                    <li>Masih Sering Loss</li>
+                    <li>Belum Konsisten</li>
+                    <li>Harus Mantengin Chart Terus</li>
+                    <li>Ragu Open Posisi</li>
+		    <li>Sifat Serakah</li>
+                </ul>
+                <p style="margin: 20px 0; color: #cbd5e1;">Jika Anda memiliki masalah seperti itu, maka solusinya bergabung bersama kami TRASIK "Trading jadi makin asik".</p>
+                <a href="#products" class="btn-yellow">💬 Join Now</a>
+            </div>
+            <div class="hero-img-wrapper"><img src="images/trader2.jpg" alt="Trader" style="width:100%; border-radius:15px; border: 4px solid rgba(255,255,255,0.1);"></div>
+        </div>
+    </section>
+
+    <h2 id="products" class="section-title"><span>Produk & Layanan</span></h2>
+    <p class="section-subtitle">Pilih sistem trading terbaik untuk Anda</p>
+
+    <div class="container">
+        <div class="cluster-grid">
+            
+            <div class="cluster-card">
+                <div class="badge">BEST SELLER</div>
+                <div class="card-img" style="background-image: url('images/gladiator1.jpg');"></div>
+                <div class="card-content">
+                    <h3 style="margin-bottom:10px;">GLADIATOR EA v1.0</h3>
+                    <span class="card-price">Lifetime License $399</span>
+                    <div class="specs">
+                        <span>📈 MT4/MT5</span>
+                        <span>🤖 Best EA</span>
+                        <span>📉 Profit Lock</span>
+                        <span>⚡ Hedge Scalper</span>
+                    </div>
+                    <a href="https://wa.me/6285163661727?text=Halo%20Trasik%20Official,%20minat%20EA" class="btn-detail" target="_blank">Order Now</a>
+                </div>
+            </div>
+
+            <div class="cluster-card">
+                <div class="badge">PREMIUM</div>
+                <div class="card-img" style="background-image: url('images/copytrade.jpg');"></div>
+                <div class="card-content">
+                    <h3 style="margin-bottom:10px;">PREMIUM COPYTRADE</h3>
+                    <span class="card-price">Profit Sharing 70 : 30</span>
+                    <div class="specs">
+                        <span>💰 Avg 10-20%</span>
+                        <span>🛡️ Auto Pilot</span>
+                        <span>📱 Fast Access</span>
+                        <span>🔄 VPS $20</span>
+                    </div>
+                    <a href="https://wa.me/6285163661727?text=Halo%20Trasik%20Official,%20minat%20Copytrade" class="btn-detail" target="_blank">Join Copytrade</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer id="contact">
+        <h3>TRASIK OFFICIAL</h3>
+	<p>Trading jadi makin asik</p>
+        <p>Bandung, Jawa Barat - Indonesia</p>
+        <small>&copy; 2025 TRASIK OFFICIAL. All rights reserved.</small>
+    </footer>
+
+    <a href="https://wa.me/6285163661727?text=Halo%20Trasik%20Official,%20minat%20nih" class="wa-float" target="_blank">
+	💬 Join Now
+    </a>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('nav-list').classList.toggle('active');
+        }
+    </script>
+
+</body>
+</html>
